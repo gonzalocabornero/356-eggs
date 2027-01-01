@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <div class="footer">365 EGGS · 2027<br>Tu progreso se guarda automáticamente en este dispositivo.</div>
+    <div class="footer">365 Eggs · 2027<br>Tu progreso se guarda automáticamente en este dispositivo.</div>
   </main>
 
   <script>
@@ -268,7 +268,7 @@
         document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab.dataset.view));
       }));
       $('exportBtn').addEventListener('click',()=>{
-        const blob=new Blob([JSON.stringify({app:'365 EGGS',year:2027,records:data},null,2)],{type:'application/json'});
+        const blob=new Blob([JSON.stringify({app:'365 Eggs',year:2027,records:data},null,2)],{type:'application/json'});
         const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='365-eggs-2027-backup.json';a.click();URL.revokeObjectURL(url);
       });
       $('importBtn').addEventListener('click',()=>$('importFile').click());
@@ -280,7 +280,7 @@
           const clean={};
           for(const [k,v] of Object.entries(records)) if(validDate(k)&&Number.isInteger(v)&&v>0) clean[k]=v;
           data=clean;save();render();alert('Copia importada correctamente.');
-        } catch { alert('No se ha podido importar el archivo. Comprueba que sea una copia válida de 365 EGGS.'); }
+        } catch { alert('No se ha podido importar el archivo. Comprueba que sea una copia válida de 365 Eggs.'); }
         e.target.value='';
       });
       render();
