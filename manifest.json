@@ -5,7 +5,7 @@
   "short_name": "365 EGGS",
   "description": "Tu registro de huevos durante 2027.",
   "lang": "es",
-  "start_url": "./eggs.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
