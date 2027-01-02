@@ -4,37 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d18">
-  <meta name="description" content="365 Eggs — tu registro de huevos durante 2027.">
-  <title>365 Eggs</title>
+  <meta name="description" content="365 EGGS — tu registro de huevos durante 2027.">
+  <title>365 EGGS</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="eggs.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <style>
     :root {
       color-scheme: dark;
-      --bg:#080c16; --panel:#101727; --panel2:#141e31; --line:#202c42;
-      --text:#f4f7fc; --muted:#8794aa; --blue:#5865f2; --green:#5be3a5;
-      --green-soft:rgba(91,227,165,.12); --red:#ff7185; --radius:20px;
+      --bg:#080c16; --panel:#101727; --panel2:#141e31; --line:#2c3040;
+      --text:#f4f7fc; --muted:#8794aa; --blue:#5865f2; --green:#ff6a11;
+      --green-soft:rgba(255,106,17,.13); --red:#ff3b30; --orange:#ff6a11; --orange-bright:#ff9100; --yellow:#ffe600; --lime:#c6ff00; --radius:20px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(ellipse at 50% -15%, #192747 0, var(--bg) 48%); }
+    body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(ellipse at 50% -15%, #3a211b 0, var(--bg) 48%); }
     button { font:inherit; cursor:pointer }
     .app { width:min(100%,760px); margin:auto; padding:24px 18px 42px }
     header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:28px }
     .brand { display:flex; align-items:center; gap:12px }
-    .logo { width:46px; height:46px; display:grid; place-items:center; border-radius:15px; color:white; font-weight:900; letter-spacing:-1.5px; background:linear-gradient(145deg,#6875ff,#424bd1); box-shadow:0 8px 26px #5865f233 }
+    .logo { width:46px; height:46px; display:grid; place-items:center; border-radius:15px; color:white; font-weight:900; letter-spacing:-1.5px; background:linear-gradient(145deg,#ff9a42,#ff6a11 58%,#e94a20); box-shadow:0 8px 26px #ff6a1133 }
     .brand-name { font-size:19px; font-weight:850; letter-spacing:1.5px }
     .brand-sub { color:var(--muted); font-size:10px; letter-spacing:2px; margin-top:3px }
     .year-pill { border:1px solid var(--line); background:#111a2a; color:#b8c5d9; padding:8px 12px; border-radius:999px; font-size:12px; font-weight:700 }
-    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:800; margin:0 0 9px }
+    .eyebrow { color:var(--orange); text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:800; margin:0 0 9px }
     h1 { font-size:clamp(28px,6vw,39px); letter-spacing:-1.5px; margin:0; line-height:1.1 }
     .intro { color:var(--muted); margin:9px 0 22px; font-size:13px }
-    .hero { border:1px solid #293650; border-radius:26px; padding:23px; background:linear-gradient(135deg,#17243a,#101827 70%); position:relative; overflow:hidden; }
-    .hero:after { content:""; position:absolute; width:190px;height:190px;border-radius:50%;right:-75px;top:-95px;background:#5865f21c;pointer-events:none }
+    .hero { border:1px solid #553322; border-radius:26px; padding:23px; background:linear-gradient(135deg,#302018,#171923 70%); position:relative; overflow:hidden; }
+    .hero:after { content:""; position:absolute; width:190px;height:190px;border-radius:50%;right:-75px;top:-95px;background:#ff6a1120;pointer-events:none }
     .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px }
     .hero-label { color:#aab7ca; font-size:12px; font-weight:650 }
     .hero-total { font-size:clamp(48px,12vw,70px); line-height:1; letter-spacing:-3px; font-weight:850; margin:13px 0 7px; font-variant-numeric:tabular-nums }
-    .hero-total span { color:var(--green); font-size:22px; letter-spacing:0; margin-left:5px }
+    .hero-total span { color:var(--orange); font-size:22px; letter-spacing:0; margin-left:5px }
     .hero-note { color:var(--muted); font-size:12px }
     .egg-mark { font-size:33px; width:54px;height:54px;display:grid;place-items:center;background:#ffffff0b;border:1px solid #ffffff12;border-radius:18px }
     .stats { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px }
@@ -51,16 +51,16 @@
     .controls { display:flex;gap:9px }
     .control { width:45px;height:43px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:23px;display:grid;place-items:center;transition:.15s }
     .control:active { transform:scale(.95) }
-    .control.plus { background:var(--green);color:#07150f;border-color:var(--green);font-weight:800 }
+    .control.plus { background:var(--orange);color:#1b0b03;border-color:var(--orange);font-weight:800;box-shadow:0 5px 18px #ff6a1126 }
     .control:disabled { opacity:.35;cursor:not-allowed }
     .quick-add { display:flex;gap:8px;flex-wrap:wrap;margin-top:15px }
-    .quick { border:1px solid var(--line);background:#151f31;color:#c5d0df;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:750 }
-    .quick:hover { border-color:#52617d }
+    .quick { border:1px solid #4b3328;background:#211b1b;color:#ffd2b5;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:750 }
+    .quick:hover { border-color:var(--orange);color:#fff }
     .date-line { display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;margin-top:15px }
     input[type=date] { color:var(--text);background:#151f31;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:11px;color-scheme:dark }
     .tabs { display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:25px 0 12px;padding:5px;background:#0c1321;border:1px solid var(--line);border-radius:14px }
     .tab { border:0;background:transparent;color:var(--muted);padding:10px 5px;border-radius:10px;font-size:11px;font-weight:750 }
-    .tab.active { color:white;background:#202d47;box-shadow:inset 0 0 0 1px #ffffff0b }
+    .tab.active { color:#fff;background:#38251d;box-shadow:inset 0 0 0 1px #ff6a1140 }
     .view { display:none }.view.active { display:block }
     .calendar-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:14px }
     .month-nav { display:flex;gap:6px }
@@ -68,22 +68,22 @@
     .calendar { display:grid;grid-template-columns:repeat(7,1fr);gap:6px }
     .weekday { text-align:center;color:var(--muted);font-size:9px;padding:4px 0 }
     .day { min-height:48px;border:1px solid #202b40;background:#121c2c;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#cbd5e3;font-size:11px }
-    .day .qty { font-size:9px;color:var(--green);font-weight:800 }
+    .day .qty { font-size:9px;color:var(--yellow);font-weight:800 }
     .day.empty { visibility:hidden }
-    .day.today { border-color:var(--blue) }
-    .day.selected { outline:2px solid var(--green);outline-offset:1px }
-    .day.has-data { background:var(--green-soft);border-color:#24533f }
+    .day.today { border-color:var(--orange) }
+    .day.selected { outline:2px solid var(--orange);outline-offset:1px }
+    .day.has-data { background:var(--green-soft);border-color:#75401f }
     .day.future { opacity:.25 }
     .legend { display:flex;gap:13px;margin-top:13px;color:var(--muted);font-size:10px }
-    .dot { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px }
+    .dot { display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:5px }
     .chart-wrap { height:180px;display:flex;align-items:end;gap:7px;padding:18px 3px 4px }
     .bar-col { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px;min-width:0 }
-    .bar { width:min(100%,25px);min-height:3px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--green),#278e68);opacity:.9 }
+    .bar { width:min(100%,25px);min-height:3px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--yellow),var(--orange-bright),var(--orange));opacity:.9 }
     .bar-label { color:var(--muted);font-size:9px }
-    .bar-value { color:#cbd6e5;font-size:9px;font-weight:700 }
+    .bar-value { color:var(--yellow);font-size:9px;font-weight:700 }
     .history-list { display:flex;flex-direction:column;gap:8px }
     .history-item { display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#131e30;border:1px solid #202c42;border-radius:12px;font-size:12px }
-    .history-item strong { color:var(--green);font-size:13px }
+    .history-item strong { color:var(--orange);font-size:13px }
     .empty-state { color:var(--muted);font-size:12px;text-align:center;padding:22px 8px }
     .footer { text-align:center;color:#65738a;font-size:10px;margin-top:25px;line-height:1.6 }
     .actions { display:flex;gap:8px;flex-wrap:wrap;margin-top:12px }
@@ -97,7 +97,7 @@
     <header>
       <div class="brand">
         <div class="logo">365</div>
-        <div><div class="brand-name">365 Eggs</div><div class="brand-sub">YOUR YEAR. YOUR PROGRESS.</div></div>
+        <div><div class="brand-name">365 EGGS</div><div class="brand-sub">YOUR YEAR. YOUR PROGRESS.</div></div>
       </div>
       <div class="year-pill">2027 · <span id="daysLeft">365</span> días</div>
     </header>
@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <div class="footer">365 Eggs · 2027<br>Tu progreso se guarda automáticamente en este dispositivo.</div>
+    <div class="footer">365 EGGS · 2027<br>Tu progreso se guarda automáticamente en este dispositivo.</div>
   </main>
 
   <script>
@@ -268,7 +268,7 @@
         document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab.dataset.view));
       }));
       $('exportBtn').addEventListener('click',()=>{
-        const blob=new Blob([JSON.stringify({app:'365 Eggs',year:2027,records:data},null,2)],{type:'application/json'});
+        const blob=new Blob([JSON.stringify({app:'365 EGGS',year:2027,records:data},null,2)],{type:'application/json'});
         const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='365-eggs-2027-backup.json';a.click();URL.revokeObjectURL(url);
       });
       $('importBtn').addEventListener('click',()=>$('importFile').click());
@@ -280,7 +280,7 @@
           const clean={};
           for(const [k,v] of Object.entries(records)) if(validDate(k)&&Number.isInteger(v)&&v>0) clean[k]=v;
           data=clean;save();render();alert('Copia importada correctamente.');
-        } catch { alert('No se ha podido importar el archivo. Comprueba que sea una copia válida de 365 Eggs.'); }
+        } catch { alert('No se ha podido importar el archivo. Comprueba que sea una copia válida de 365 EGGS.'); }
         e.target.value='';
       });
       render();
